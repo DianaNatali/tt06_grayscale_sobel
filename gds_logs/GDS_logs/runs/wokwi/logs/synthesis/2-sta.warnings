@@ -1,0 +1,10 @@
+Warning: project.sdc line 15, clock 'rp2040_clk' not found.
+Warning: project.sdc line 16, clock 'rp2040_clk' not found.
+Warning: project.sdc line 17, clock 'rp2040_clk' not found.
+Warning: project.sdc line 18, clock 'rp2040_clk' not found.
+Warning: project.sdc line 22, clock 'fpga_clk' not found.
+Warning: project.sdc line 23, clock 'fpga_clk' not found.
+Warning: project.sdc line 24, clock 'fpga_clk' not found.
+Warning: project.sdc line 25, clock 'fpga_clk' not found.
+Warning: There are 29 unconstrained endpoints.
+[WARNING] Did not save OpenROAD database!

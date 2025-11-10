@@ -1,0 +1,18 @@
+
+===========================================================================
+report_clock_skew
+============================================================================
+Clock main_clk
+Latency      CRPR       Skew
+lfsr0._551_/CLK ^
+   1.20
+gray_sobel0.gray_scale0._212_/CLK ^
+   0.97      0.00       0.23
+
+Clock spi_clk
+Latency      CRPR       Skew
+spi0.spi0._373_/CLK ^
+   1.61
+spi0.spi0._322_/CLK ^
+   0.75      0.00       0.86
+

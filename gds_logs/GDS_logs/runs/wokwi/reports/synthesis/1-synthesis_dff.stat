@@ -1,0 +1,220 @@
+
+63. Printing statistics.
+
+=== $paramod\spi_core\WORD_SIZE=s32'00000000000000000000000000011000 ===
+
+   Number of wires:                112
+   Number of wire bits:            214
+   Number of public wires:           9
+   Number of public wire bits:      83
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                186
+     $_ANDNOT_                       8
+     $_MUX_                         23
+     $_NAND_                         3
+     $_NOR_                          1
+     $_NOT_                         85
+     $_ORNOT_                        5
+     $_OR_                           1
+     $_XNOR_                         1
+     $_XOR_                          4
+     sky130_fd_sc_hd__dfrtp_2       55
+
+=== LFSR ===
+
+   Number of wires:                138
+   Number of wire bits:            276
+   Number of public wires:          13
+   Number of public wire bits:     128
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                247
+     $_ANDNOT_                       6
+     $_MUX_                        120
+     $_NAND_                         2
+     $_ORNOT_                        2
+     $_OR_                          18
+     $_XNOR_                         2
+     $_XOR_                         23
+     sky130_fd_sc_hd__dfrtp_2       74
+
+=== gray_scale_core ===
+
+   Number of wires:                114
+   Number of wire bits:            172
+   Number of public wires:           6
+   Number of public wire bits:      36
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                121
+     $_ANDNOT_                      36
+     $_AND_                          3
+     $_NAND_                         7
+     $_NOR_                          2
+     $_NOT_                          2
+     $_ORNOT_                        5
+     $_OR_                          11
+     $_XNOR_                        18
+     $_XOR_                         28
+     sky130_fd_sc_hd__dfrtp_2        9
+
+=== sobel_control ===
+
+   Number of wires:                319
+   Number of wire bits:            538
+   Number of public wires:          14
+   Number of public wire bits:     136
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                493
+     $_ANDNOT_                      89
+     $_AND_                          8
+     $_MUX_                        158
+     $_NAND_                        25
+     $_NOR_                          7
+     $_NOT_                          1
+     $_ORNOT_                        9
+     $_OR_                          58
+     $_XNOR_                        13
+     $_XOR_                         12
+     sky130_fd_sc_hd__dfrtp_2      112
+     sobel_core                      1
+
+=== sobel_core ===
+
+   Number of wires:                689
+   Number of wire bits:            767
+   Number of public wires:           2
+   Number of public wire bits:      80
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                695
+     $_ANDNOT_                     238
+     $_AND_                          8
+     $_MUX_                         18
+     $_NAND_                        18
+     $_NOR_                         32
+     $_NOT_                         43
+     $_ORNOT_                       53
+     $_OR_                          54
+     $_XNOR_                        67
+     $_XOR_                        164
+
+=== spi_control ===
+
+   Number of wires:                 64
+   Number of wire bits:            156
+   Number of public wires:          16
+   Number of public wire bits:     108
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                101
+     $_ANDNOT_                       1
+     $_MUX_                         48
+     $paramod\spi_core\WORD_SIZE=s32'00000000000000000000000000011000      1
+     sky130_fd_sc_hd__dfrtp_2       50
+     spi_dep_signal_synchronizer      1
+
+=== spi_dep_async_nreset_synchronizer ===
+
+   Number of wires:                  5
+   Number of wire bits:              5
+   Number of public wires:           5
+   Number of public wire bits:       5
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  2
+     sky130_fd_sc_hd__dfrtp_2        2
+
+=== spi_dep_signal_synchronizer ===
+
+   Number of wires:                  5
+   Number of wire bits:              5
+   Number of public wires:           5
+   Number of public wire bits:       5
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  2
+     sky130_fd_sc_hd__dfrtp_2        2
+
+=== top_gray_sobel ===
+
+   Number of wires:                 47
+   Number of wire bits:            115
+   Number of public wires:          14
+   Number of public wire bits:      82
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 69
+     $_ANDNOT_                      28
+     $_AND_                          9
+     $_MUX_                         18
+     $_NAND_                         1
+     $_NOR_                          1
+     $_ORNOT_                        1
+     $_OR_                           9
+     gray_scale_core                 1
+     sobel_control                   1
+
+=== tt_um_gray_sobel ===
+
+   Number of wires:                 28
+   Number of wire bits:            224
+   Number of public wires:          28
+   Number of public wire bits:     224
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 82
+     $_AND_                         25
+     $_MUX_                         50
+     LFSR                            1
+     spi_control                     1
+     spi_dep_async_nreset_synchronizer      1
+     spi_dep_signal_synchronizer      3
+     top_gray_sobel                  1
+
+=== design hierarchy ===
+
+   tt_um_gray_sobel                  1
+     LFSR                            1
+     spi_control                     1
+       $paramod\spi_core\WORD_SIZE=s32'00000000000000000000000000011000      1
+       spi_dep_signal_synchronizer      1
+     spi_dep_async_nreset_synchronizer      1
+     spi_dep_signal_synchronizer      3
+     top_gray_sobel                  1
+       gray_scale_core               1
+       sobel_control                 1
+         sobel_core                  1
+
+   Number of wires:               1536
+   Number of wire bits:           2487
+   Number of public wires:         127
+   Number of public wire bits:     902
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1992
+     $_ANDNOT_                     406
+     $_AND_                         53
+     $_MUX_                        435
+     $_NAND_                        56
+     $_NOR_                         43
+     $_NOT_                        131
+     $_ORNOT_                       75
+     $_OR_                         151
+     $_XNOR_                       101
+     $_XOR_                        231
+     sky130_fd_sc_hd__dfrtp_2      310
+

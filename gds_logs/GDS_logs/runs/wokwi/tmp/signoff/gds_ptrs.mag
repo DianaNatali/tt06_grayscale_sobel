@@ -1,0 +1,6 @@
+<< properties >>
+string FIXED_BBOX 0 0 32200 45152
+string GDS_END 5429010
+string GDS_FILE /work/runs/wokwi/results/signoff/tt_um_gray_sobel.magic.gds
+string GDS_START 635494
+<< end >>

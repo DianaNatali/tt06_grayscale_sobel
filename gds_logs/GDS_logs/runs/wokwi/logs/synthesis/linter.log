@@ -1,0 +1,70 @@
+%Warning-EOFNEWLINE: /work/src/spi_core.sv:67:10: Missing newline at end of file (POSIX 3.206).
+                                                : ... Suggest add newline.
+   67 | endmodule
+      |          ^
+                     ... For warning description see https://verilator.org/warn/EOFNEWLINE?v=5.018
+                     ... Use "/* verilator lint_off EOFNEWLINE */" and lint_on around source to disable this message.
+%Warning-EOFNEWLINE: /work/src/spi_control.sv:85:10: Missing newline at end of file (POSIX 3.206).
+                                                   : ... Suggest add newline.
+   85 | endmodule
+      |          ^
+%Warning-EOFNEWLINE: /work/src/LFSR.sv:74:10: Missing newline at end of file (POSIX 3.206).
+                                            : ... Suggest add newline.
+   74 | endmodule
+      |          ^
+%Warning-WIDTHEXPAND: /work/src/sobel_core.sv:20:49: Operator SUB expects 11 bits on the LHS, but LHS's SEL generates 8 bits.
+                                                   : ... note: In instance 'tt_um_gray_sobel.gray_sobel0.sobel0.sobel'
+   20 | assign x_grad = (( matrix_pixels_i.vector0.pix2 -  matrix_pixels_i.vector0.pix0) + 
+      |                                                 ^
+%Warning-WIDTHEXPAND: /work/src/sobel_core.sv:20:49: Operator SUB expects 11 bits on the RHS, but RHS's SEL generates 8 bits.
+                                                   : ... note: In instance 'tt_um_gray_sobel.gray_sobel0.sobel0.sobel'
+   20 | assign x_grad = (( matrix_pixels_i.vector0.pix2 -  matrix_pixels_i.vector0.pix0) + 
+      |                                                 ^
+%Warning-WIDTHEXPAND: /work/src/sobel_core.sv:21:49: Operator SUB expects 11 bits on the LHS, but LHS's SEL generates 8 bits.
+                                                   : ... note: In instance 'tt_um_gray_sobel.gray_sobel0.sobel0.sobel'
+   21 |                 (( matrix_pixels_i.vector1.pix2 -  matrix_pixels_i.vector1.pix0) << 1) + 
+      |                                                 ^
+%Warning-WIDTHEXPAND: /work/src/sobel_core.sv:21:49: Operator SUB expects 11 bits on the RHS, but RHS's SEL generates 8 bits.
+                                                   : ... note: In instance 'tt_um_gray_sobel.gray_sobel0.sobel0.sobel'
+   21 |                 (( matrix_pixels_i.vector1.pix2 -  matrix_pixels_i.vector1.pix0) << 1) + 
+      |                                                 ^
+%Warning-WIDTHEXPAND: /work/src/sobel_core.sv:22:48: Operator SUB expects 11 bits on the LHS, but LHS's SEL generates 8 bits.
+                                                   : ... note: In instance 'tt_um_gray_sobel.gray_sobel0.sobel0.sobel'
+   22 |                 ( matrix_pixels_i.vector2.pix2 -  matrix_pixels_i.vector2.pix0));
+      |                                                ^
+%Warning-WIDTHEXPAND: /work/src/sobel_core.sv:22:48: Operator SUB expects 11 bits on the RHS, but RHS's SEL generates 8 bits.
+                                                   : ... note: In instance 'tt_um_gray_sobel.gray_sobel0.sobel0.sobel'
+   22 |                 ( matrix_pixels_i.vector2.pix2 -  matrix_pixels_i.vector2.pix0));
+      |                                                ^
+%Warning-WIDTHEXPAND: /work/src/sobel_core.sv:24:49: Operator SUB expects 11 bits on the LHS, but LHS's SEL generates 8 bits.
+                                                   : ... note: In instance 'tt_um_gray_sobel.gray_sobel0.sobel0.sobel'
+   24 | assign y_grad = (( matrix_pixels_i.vector2.pix0 -  matrix_pixels_i.vector0.pix0) + 
+      |                                                 ^
+%Warning-WIDTHEXPAND: /work/src/sobel_core.sv:24:49: Operator SUB expects 11 bits on the RHS, but RHS's SEL generates 8 bits.
+                                                   : ... note: In instance 'tt_um_gray_sobel.gray_sobel0.sobel0.sobel'
+   24 | assign y_grad = (( matrix_pixels_i.vector2.pix0 -  matrix_pixels_i.vector0.pix0) + 
+      |                                                 ^
+%Warning-WIDTHEXPAND: /work/src/sobel_core.sv:25:49: Operator SUB expects 11 bits on the LHS, but LHS's SEL generates 8 bits.
+                                                   : ... note: In instance 'tt_um_gray_sobel.gray_sobel0.sobel0.sobel'
+   25 |                 (( matrix_pixels_i.vector2.pix1 -  matrix_pixels_i.vector0.pix1) << 1) + 
+      |                                                 ^
+%Warning-WIDTHEXPAND: /work/src/sobel_core.sv:25:49: Operator SUB expects 11 bits on the RHS, but RHS's SEL generates 8 bits.
+                                                   : ... note: In instance 'tt_um_gray_sobel.gray_sobel0.sobel0.sobel'
+   25 |                 (( matrix_pixels_i.vector2.pix1 -  matrix_pixels_i.vector0.pix1) << 1) + 
+      |                                                 ^
+%Warning-WIDTHEXPAND: /work/src/sobel_core.sv:26:48: Operator SUB expects 11 bits on the LHS, but LHS's SEL generates 8 bits.
+                                                   : ... note: In instance 'tt_um_gray_sobel.gray_sobel0.sobel0.sobel'
+   26 |                 ( matrix_pixels_i.vector2.pix2 -  matrix_pixels_i.vector0.pix2));  
+      |                                                ^
+%Warning-WIDTHEXPAND: /work/src/sobel_core.sv:26:48: Operator SUB expects 11 bits on the RHS, but RHS's SEL generates 8 bits.
+                                                   : ... note: In instance 'tt_um_gray_sobel.gray_sobel0.sobel0.sobel'
+   26 |                 ( matrix_pixels_i.vector2.pix2 -  matrix_pixels_i.vector0.pix2));  
+      |                                                ^
+%Warning-UNUSEDSIGNAL: /work/src/tt_um_gray_sobel.sv:8:25: Bits of signal are not used: 'ui_in'[7:6]
+                                                         : ... note: In instance 'tt_um_gray_sobel'
+    8 |       input  wire [7:0] ui_in,     
+      |                         ^~~~~
+%Warning-UNUSEDSIGNAL: /work/src/tt_um_gray_sobel.sv:10:25: Bits of signal are not used: 'uio_in'[7:3]
+                                                          : ... note: In instance 'tt_um_gray_sobel'
+   10 |       input  wire [7:0] uio_in,    
+      |                         ^~~~~~

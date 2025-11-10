@@ -1,0 +1,1 @@
+lvs {/work/runs/wokwi/results/signoff/tt_um_gray_sobel.spice tt_um_gray_sobel} {/work/runs/wokwi/tmp/signoff/34-tt_um_gray_sobel.pnl.v tt_um_gray_sobel} /home/runner/pdk/sky130A/libs.tech/netgen/sky130A_setup.tcl /work/runs/wokwi/logs/signoff/37-tt_um_gray_sobel.lef.lvs.log -json

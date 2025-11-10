@@ -1,0 +1,88 @@
+[WARNING STA-0323] clock 'rp2040_clk' not found.
+[WARNING STA-0323] clock 'rp2040_clk' not found.
+[WARNING STA-0323] clock 'rp2040_clk' not found.
+[WARNING STA-0323] clock 'rp2040_clk' not found.
+[WARNING STA-0323] clock 'fpga_clk' not found.
+[WARNING STA-0323] clock 'fpga_clk' not found.
+[WARNING STA-0323] clock 'fpga_clk' not found.
+[WARNING STA-0323] clock 'fpga_clk' not found.
+[WARNING STA-0172] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 7048, instance clkbuf_0_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 7052, net clkbuf_0_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 7071, net clkbuf_0_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 9696, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 10042, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 10072, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0172] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 10600, instance clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0172] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 10601, instance clkbuf_1_1__f_ui_in\[0\] not found.
+[WARNING STA-0172] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 10602, instance clkbuf_0_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 10605, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 10606, net clkbuf_1_1__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 10607, net clkbuf_0_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 10610, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 10611, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 10612, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 10613, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 10614, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 10615, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 10616, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 10617, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 10634, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 10636, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 10637, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 10639, net clkbuf_0_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 10641, net clkbuf_1_1__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 10642, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0172] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 11044, instance clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 11063, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 11205, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 11214, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0172] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 11715, instance clkbuf_1_1__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 11730, net clkbuf_1_1__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 11854, net clkbuf_1_1__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 15200, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 15334, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 19201, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 53752, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 53964, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 54162, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 67266, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0172] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 7048, instance clkbuf_0_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 7052, net clkbuf_0_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 7071, net clkbuf_0_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 9696, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 10042, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 10072, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0172] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 10600, instance clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0172] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 10601, instance clkbuf_1_1__f_ui_in\[0\] not found.
+[WARNING STA-0172] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 10602, instance clkbuf_0_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 10605, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 10606, net clkbuf_1_1__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 10607, net clkbuf_0_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 10610, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 10611, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 10612, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 10613, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 10614, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 10615, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 10616, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 10617, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 10634, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 10636, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 10637, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 10639, net clkbuf_0_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 10641, net clkbuf_1_1__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 10642, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0172] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 11044, instance clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 11063, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 11205, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 11214, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0172] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 11715, instance clkbuf_1_1__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 11730, net clkbuf_1_1__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 11854, net clkbuf_1_1__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 15200, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 15334, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 19201, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 53752, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 53964, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 54162, net clkbuf_1_0__f_ui_in\[0\] not found.
+[WARNING STA-0174] /work/runs/wokwi/results/routing/mca/process_corner_nom/tt_um_gray_sobel.spef line 67266, net clkbuf_1_0__f_ui_in\[0\] not found.

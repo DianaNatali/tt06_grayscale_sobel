@@ -1,0 +1,9 @@
+[WARNING STA-0323] clock 'rp2040_clk' not found.
+[WARNING STA-0323] clock 'rp2040_clk' not found.
+[WARNING STA-0323] clock 'rp2040_clk' not found.
+[WARNING STA-0323] clock 'rp2040_clk' not found.
+[WARNING STA-0323] clock 'fpga_clk' not found.
+[WARNING STA-0323] clock 'fpga_clk' not found.
+[WARNING STA-0323] clock 'fpga_clk' not found.
+[WARNING STA-0323] clock 'fpga_clk' not found.
+[WARNING GRT-0030] Specified layer met5 for adjustment is greater than max routing layer met4 and will be ignored.

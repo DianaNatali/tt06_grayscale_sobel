@@ -1,0 +1,10 @@
+[WARNING STA-0323] clock 'rp2040_clk' not found.
+[WARNING STA-0323] clock 'rp2040_clk' not found.
+[WARNING STA-0323] clock 'rp2040_clk' not found.
+[WARNING STA-0323] clock 'rp2040_clk' not found.
+[WARNING STA-0323] clock 'fpga_clk' not found.
+[WARNING STA-0323] clock 'fpga_clk' not found.
+[WARNING STA-0323] clock 'fpga_clk' not found.
+[WARNING STA-0323] clock 'fpga_clk' not found.
+Warning: There are 29 unconstrained endpoints.
+[WARNING] Did not save OpenROAD database!
