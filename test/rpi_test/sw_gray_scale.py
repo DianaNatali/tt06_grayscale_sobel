@@ -1,7 +1,17 @@
 import cv2
 import numpy as np
 
+
+def gray_scale(data):
+    red = (data >> 16) & 0xFF
+    green = (data >> 8) & 0xFF
+    blue = data & 0xFF
+    result = (red >> 2) + (red >> 5) + (green >> 1) + (green >> 4) + (blue >> 4) + (blue >> 5)
+    return result
+
+
 class ImageGrayScaleSW:
+
     def __init__(self, image_path):
         if image_path is not None:
             self.image = cv2.imread(image_path)
@@ -12,14 +22,12 @@ class ImageGrayScaleSW:
             self.image = None
             self.height = self.width = 0
 
-
     def gray_scale(self, data):
         red = (data >> 16) & 0xFF
         green = (data >> 8) & 0xFF
         blue = data & 0xFF
-        result = (red>>2)+(red>>5)+(green>>1)+(green>>4)+(blue>>4)+(blue>>5)
+        result = (red >> 2) + (red >> 5) + (green >> 1) + (green >> 4) + (blue >> 4) + (blue >> 5)
         return result
-
 
     def convert_to_grayscale(self):
         gray_image = np.zeros((self.height, self.width), dtype=np.uint8)
@@ -27,11 +35,10 @@ class ImageGrayScaleSW:
         for y in range(self.height):
             for x in range(self.width):
                 b, g, r = self.image[y, x]  # OpenCV use BGR instead RGB
-                rgb_int = (r << 16) | (g << 8) | b 
+                rgb_int = (r << 16) | (g << 8) | b
                 gray_image[y, x] = self.gray_scale(rgb_int)
 
         self.gray_image = gray_image
-
 
     def save_to_txt(self, txt_path):
         with open(txt_path, 'w') as file_out:

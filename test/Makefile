@@ -1,16 +1,19 @@
 # Makefile
 
 # defaults
-SIM ?= icarus
+SIM ?= vcs
 TOPLEVEL_LANG ?= verilog
 COCOTB_HDL_TIMEUNIT = "1ns"
 COCOTB_HDL_TIMEPRECISION = "10ps"
 BEHAV?=1
 COCOTB_SIM = 1
+VERILOG_INCLUDE_DIRS += $(PWD)/../src/include
+WAVES ?= FSDB
+
+PWD=$(shell pwd)
 
 PWD=$(shell pwd)
 ifeq ($(BEHAV), 1)
-	VERILOG_SOURCES += $(PWD)/../src/parameters.svh
 	VERILOG_SOURCES += $(PWD)/../src/tt_um_gray_sobel.sv
 	VERILOG_SOURCES += $(PWD)/../src/top_gray_sobel.sv
 	VERILOG_SOURCES += $(PWD)/../src/sobel_control.sv
@@ -35,7 +38,7 @@ TOPLEVEL = tt_um_gray_sobel
 MODULE = tt_um_gray_sobel_TB
 COMPILE_ARGS += -PUSE_POWER_PINS=1
 # include cocotb's make rules to take care of the simulator setup
-include $(shell cocotb-config --makefiles)/Makefile.sim
+include /nethome/kpatinososa3/kpatinos/neuro_soc_intel/src/Makefiles/Makefile.sim
 
 clean_output:
 	rm -rf  *.jpg *.txt *~
