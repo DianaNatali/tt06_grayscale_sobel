@@ -288,7 +288,7 @@ async def tt_um_gray_sobel_sobel(dut):
     await Timer(20)
     for i, data in enumerate(pixel_gray_array):
         read_data = await spi_transfer_pi(int(data), dut)
-        print(f"{i} {read_data:x} {pixel_sobel_array[i]:x}\n")
+        print(f"{i} {read_data:x} {pixel_sobel_array[i]:d}\n")
         #if i > 0:
         #    print(f"{i} {read_data:x}\n")
         #if i == 8:

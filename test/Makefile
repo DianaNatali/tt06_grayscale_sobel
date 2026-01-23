@@ -38,9 +38,17 @@ TOPLEVEL = tt_um_gray_sobel
 MODULE = tt_um_gray_sobel_TB
 COMPILE_ARGS += -PUSE_POWER_PINS=1
 # include cocotb's make rules to take care of the simulator setup
-include /nethome/kpatinososa3/kpatinos/neuro_soc_intel/src/Makefiles/Makefile.sim
+ifeq ($(SIM),vcs)
+	include ../Makefiles/Makefile.sim
+else
+	include $(shell cocotb-config --makefiles)/Makefile.sim
+endif
 
 clean_output:
 	rm -rf  *.jpg *.txt *~
 
+VERDI       := verdi
+VERDI_OPTS  := -ssf
 
+verdi:
+	$(VERDI) $(VERDI_OPTS) $(FSDB_FILE) -smart_load_kdb &
