@@ -3,6 +3,7 @@ import csv
 import time
 import numpy as np
 from gray_sobel_rpi import *
+import os
  
 HEADER_LENGTH = 100
 
@@ -46,12 +47,11 @@ if __name__ == "__main__":
     PORT = 5050
     curr_lim = 0.3
     
-    VDD_start = 1.8
+    VDD_start = 0.0
     VDD_end = 1.9
-    VDD_step = 0.05
+    VDD_step = 0.01
     VDDs = np.arange(VDD_start, VDD_end + VDD_step/2, VDD_step)
 
-    # Conexión SCPI
     k = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     k.connect((IP, PORT))
     k.setblocking(True)
@@ -59,9 +59,8 @@ if __name__ == "__main__":
     k.send(f':CURR {curr_lim}\n'.encode())
     k.send(':OUTP ON\n'.encode())
 
-    csv_path = "power_idle_measurements.csv"
+    csv_path = "power_idle_measurements3.csv"
 
-    # Crear CSV si no existe
     if not os.path.exists(csv_path):
         with open(csv_path, "w", newline="") as f:
             writer = csv.writer(f)
@@ -75,14 +74,13 @@ if __name__ == "__main__":
         for V in VDDs:
             print(f"\n--- Ajustando VDD = {V:.2f} V ---")
             k.send(f':VOLT {V}\n'.encode())
-            time.sleep(1.5)
+            time.sleep(5.0)
 
             V_meas = read_voltage(k)
             if V_meas is None:
                 print("⚠ No se pudo leer voltaje, saltando.")
                 continue
 
-            # Varias lecturas para estabilidad
             currents = []
             for _ in range(5):
                 I = read_current(k)
@@ -91,7 +89,7 @@ if __name__ == "__main__":
                 time.sleep(0.3)
 
             if not currents:
-                print("⚠ Sin lecturas de corriente. Saltando.")
+                print(" Sin lecturas de corriente. Saltando.")
                 continue
 
             I_avg = sum(currents) / len(currents)
@@ -103,4 +101,4 @@ if __name__ == "__main__":
             print(f"V={V_meas:.3f} V | I={I_avg*1e3:.3f} mA | P={P*1e3:.3f} mW")
 
     chip.cleanup()
-    print("\n✅ Barrido completado. Datos guardados en", csv_path)
+    print("\n Barrido completado. Datos guardados en", csv_path)

@@ -18,7 +18,7 @@ class ImageProcessor:
         self.array_input = []
 
         self._convert()
-        self._expand_neighbors()
+        self.neighbors_array()
 
     def _convert(self):
         if self.mode == 1:
@@ -35,33 +35,40 @@ class ImageProcessor:
         else:
             image = self.img_original
             self.array_input = [
-                f"{px[0]:08b}{px[1]:08b}{px[2]:08b}"
-                for y in range(self.h)
-                for x in range(self.w)
-                for px in [image[y][x]]
-            ]
+                f"{pixel[0]:08b}{pixel[1]:08b}{pixel[2]:08b}" for i in range(self.h) for j in range(self.w) for pixel in [image[i][j]]]
 
             with open('input_image.txt', 'w') as file_out:
                 for pixel in self.array_input:
                     file_out.write(f"{(int(pixel, 2))}\n")
 
 
-    def _expand_neighbors(self):
-        if self.mode not in (0, 1):
-            return
+    def neighbors_px(self, index):
+        neighbors = []
+        x = index % self.w
+        y = index // self.w
 
-        expanded = []
+        for i in range(max(0, x - 1), min(self.w, x + 2)):
+            for j in range(max(0, y - 1), min(len(self.array_input) // self.w, y + 2)):
+                neighbor_index = j * self.w + i
+                neighbors.append(self.array_input[neighbor_index])
+        return neighbors
+
+    def neighbors_array(self):
+        array_neighbors = []
+        neighbor_count = 0
         for y in range(1, self.h - 1):
             for x in range(1, self.w - 1):
-                neighbors = []
-                for j in range(y - 1, y + 2):
-                    for i in range(x - 1, x + 2):
-                        neighbors.append(self.array_input[j * self.w + i])
-                expanded.append(neighbors)
-
-        self.array_input = expanded
+                i = y * self.w + x
+                neighbors = self.neighbors_px(i)
+                array_neighbors.append(neighbors)
+                neighbor_count += 1
+        return array_neighbors
 
     def get_pixels(self):
+        if self.mode == 0 or self.mode == 1:
+            self.array_input = self.neighbors_array()
+        else:
+            self.array_input = self.array_input
         return self.array_input
 
 
@@ -77,7 +84,7 @@ def csv_prepare(path):
 
 def generate_spi_frequencies(asic_freq_mhz, steps_per_interval=5):
     base_asic_freq = 10
-    base_spi_freqs = [200_000, 1_000_000, 2_000_000, 3_000_000, 3_800_000, 4_000_000, 5_000_000]
+    base_spi_freqs = [200_000, 1_000_000, 2_000_000, 3_000_000, 3_800_000, 4_000_000, 5_000_000, 6_000_000]
     scale_factor = asic_freq_mhz / base_asic_freq
     scaled_spi_freqs = [int(f * scale_factor) for f in base_spi_freqs]
 
@@ -89,7 +96,6 @@ def generate_spi_frequencies(asic_freq_mhz, steps_per_interval=5):
         fine_spi_frequencies.extend([int(f_start + step_size * j) for j in range(steps_per_interval)])
     fine_spi_frequencies.append(scaled_spi_freqs[-1])
 
-    # Eliminar duplicados conservando orden
     seen = set()
     unique = []
     for f in fine_spi_frequencies:
@@ -161,43 +167,75 @@ def run_asic_process(image_path, select_process, spi_freq):
     pixels = ImageProcessor(image_path, select_process).get_pixels()
     output = []
     times = []
+    
+    chip.nreset.off()
+    time.sleep(0.1)
+    chip.nreset.on()
 
     if select_process in (2, 3):
-        # gray o bypass → flujo por bloque
         full_data = b"".join(int(px, 2).to_bytes(3, "little") for px in pixels)
         rx, throughput = chip.transmit_data(full_data)
 
         if select_process == 2:
-            # Gray devuelve 1B útil por cada 3B enviados
             output = [rx[i] for i in range(0, len(rx), 3)]
         else:
-            # Bypass reconstruye 24b por pixel
             output = [int.from_bytes(rx[i:i+3], "little") for i in range(0, len(rx), 3)]
     else:
-        # Sobel+Gray (0) o Sobel (1) → ventana 3x3
-        for first in pixels[:1]:
-            for i, px in enumerate(first):
-                t0 = time.perf_counter()
-                data = chip.get_processed_pixel(int(px, 2), 5)
-                t1 = time.perf_counter()
-                times.append(t1 - t0)
-                if i == 8:
-                    output.append(int.from_bytes(data[3:], "little"))
+        spi_xfer = chip.spi_bus.spi_transfer        
+        to_bytes = int.to_bytes                     
+        PIX_SIZE = 5                                
+        arr_pixels = pixels                         
 
-        for blk in pixels[1:]:
-            for i, px in enumerate(blk[6:]):
-                t0 = time.perf_counter()
-                data = chip.get_processed_pixel(int(px, 2), 5)
-                t1 = time.perf_counter()
-                times.append(t1 - t0)
-                if i == 2:
-                    output.append(int.from_bytes(data[3:], "little"))
+        int_pixels = []
+        for ventana in arr_pixels:
+            ints = [int(px, 2) for px in ventana]
+            int_pixels.append(ints)
+
+        output = []
+        times = []
+
+        first = int_pixels[0]
+
+        for i in range(9):  
+            px = first[i]
+            t0 = time.perf_counter()
+            data = spi_xfer(to_bytes(px, PIX_SIZE, 'little'), PIX_SIZE)
+            t1 = time.perf_counter()
+            times.append(t1 - t0)
+
+            if i == 8:
+                sob = (data[3] | (data[4] << 8))
+                output.append(sob)
+
+        for ventana in int_pixels[1:]:
+            px6 = ventana[6]
+            px7 = ventana[7]
+            px8 = ventana[8]
+
+            t0 = time.perf_counter()
+            data = spi_xfer(to_bytes(px6, PIX_SIZE, 'little'), PIX_SIZE)
+            t1 = time.perf_counter()
+            times.append(t1 - t0)
+
+            t0 = time.perf_counter()
+            data = spi_xfer(to_bytes(px7, PIX_SIZE, 'little'), PIX_SIZE)
+            t1 = time.perf_counter()
+            times.append(t1 - t0)
+
+            t0 = time.perf_counter()
+            data = spi_xfer(to_bytes(px8, PIX_SIZE, 'little'), PIX_SIZE)
+            t1 = time.perf_counter()
+            times.append(t1 - t0)
+
+            sob = (data[3] | (data[4] << 8))
+            output.append(sob)
 
         avg = sum(times) / len(times)
         throughput = 1 / avg
 
     chip.cleanup()
     return output, throughput
+
 
 
 def save_and_display(output_pixels, mode, reference_image, spi_freq, throughput, asic_frequency_mhz, select_process):
@@ -238,9 +276,9 @@ def save_and_display(output_pixels, mode, reference_image, spi_freq, throughput,
     plt.title(f"SPI={spi_freq} Hz | Thru={throughput:.2f} px/s")
     plt.show()
 
-    # Diferencia contra referencia (para GRAY)
+    # Diferencia contra referencia
     diff_lines = 0
-    if (mode == 2 or mode ==3) and os.path.exists(reference):
+    if (mode == 0 or mode == 2 or mode ==3) and os.path.exists(reference):
         with open(reference, "r", encoding="utf-8") as f1, open("output_image.txt", "r", encoding="utf-8") as f2:
             lines1 = f1.readlines()
             lines2 = f2.readlines()
@@ -261,15 +299,17 @@ if __name__ == "__main__":
     csv_path = "throughput_measurements.csv"
     csv_prepare(csv_path)
 
-    #spi_frequencies = generate_spi_frequencies(float(asic_frequency), steps_per_interval=5)
-    spi_frequencies = [200_000]
+    spi_frequencies = generate_spi_frequencies(float(asic_frequency), steps_per_interval=5)
+    #spi_frequencies = [13_000_000]
 
     max_failures = 1
     fail_count = 0
 
     file_exists = os.path.exists(csv_path)
 
-    if select_process == 2 or select_process == 0:
+    if select_process == 0:
+        reference = "output_image_sobel_ref.txt"
+    elif select_process == 2:
         reference = "output_gray_sw.txt"
     elif select_process == 3:
         reference = "input_image.txt"
@@ -287,7 +327,7 @@ if __name__ == "__main__":
 
             output, throughput = run_asic_process(image_path, select_process, spi_freq)
 
-            save_and_display(
+            diff_lines = save_and_display(
                 output_pixels=output,
                 mode=select_process,
                 reference_image=reference,
@@ -297,39 +337,27 @@ if __name__ == "__main__":
                 select_process=select_process
             )
 
-            idx += 1
+            csv_writer.writerow([asic_frequency, select_process, spi_freq, round(throughput, 2), diff_lines])
+            csvfile.flush()
 
-            # diff_lines = save_and_display(
-            #     output_pixels=output,
-            #     mode=select_process,
-            #     reference_image=reference,
-            #     spi_freq=spi_freq,
-            #     throughput=throughput,
-            #     asic_frequency_mhz=asic_frequency,
-            #     select_process=select_process
-            # )
+            if diff_lines > 2:
+                fail_count += 1
+            else:
+                fail_count = 0
 
-            # csv_writer.writerow([asic_frequency, select_process, spi_freq, round(throughput, 2), diff_lines])
-            # csvfile.flush()
+            if fail_count >= max_failures and idx > 0:
+                prev_freq = spi_frequencies[idx - 1]
+                new_freqs = generate_intermediate_frequencies(prev_freq, spi_freq)
 
-            # if diff_lines > 2:
-            #     fail_count += 1
-            # else:
-            #     fail_count = 0
+                if not new_freqs or new_freqs == [spi_freq]:
+                    csvfile.close() 
+                    sort_csv(csv_path, csv_path)
+                    print("Barrido de frecuencias SPI finalizado y CSV ordenado.")
+                    exit(0)  
 
-            # if fail_count >= max_failures and idx > 0:
-            #     prev_freq = spi_frequencies[idx - 1]
-            #     new_freqs = generate_intermediate_frequencies(prev_freq, spi_freq)
-
-            #     if not new_freqs or new_freqs == [spi_freq]:
-            #         csvfile.close() 
-            #         sort_csv(csv_path, csv_path)
-            #         print("Barrido de frecuencias SPI finalizado y CSV ordenado.")
-            #         exit(0)  
-
-            #     del spi_frequencies[idx:]
-            #     spi_frequencies.extend(new_freqs)
-            #     fail_count = 0
-            # else:
-            #     idx += 1
+                del spi_frequencies[idx:]
+                spi_frequencies.extend(new_freqs)
+                fail_count = 0
+            else:
+                idx += 1
 

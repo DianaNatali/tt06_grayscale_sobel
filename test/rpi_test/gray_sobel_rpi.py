@@ -162,7 +162,7 @@ class ImgPreprocessingASIC:
     def echo_lfsr(self):
         self.set_gray_conf()
 
-        self.LFSR_enable.off()
+        self.LFSR_enable.on()
         self.seed_stop.on()
 
         N = 10
@@ -266,4 +266,4 @@ if __name__ == "__main__":
     ASIC.echo_sobel()
     # print('')
     # print('LFSR')
-    # ASIC.echo_lfsr()
+    ASIC.echo_lfsr()
